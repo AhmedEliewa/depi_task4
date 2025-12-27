@@ -59,9 +59,10 @@ function checkNumberValue(num) {
 // 12. Safely evaluate a math expression
 function safeEval(expression) {
   try {
-    let result = Function(`"use strict"; return (${expression})`)();
-    return result;
-  } catch (error) {
-    return "Invalid expression";
+    return Function(`return (${expression})`)();
+  } catch {
+    return "التعبير غلط";
   }
 }
+
+
